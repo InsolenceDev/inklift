@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Turn printed English from a photo or screenshot into editable text. Crop, rotate, proofread and download locally in your browser.">
+  <link rel="icon" href="./logo.svg">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./app.js"></script>
+  <title>Inklift · Image to text</title>
+</head>
+<body>
+  <header>
+    <div class="brand"><img alt="" src="./logo.svg" width="39" height="39">Inklift</div>
+    <a href="https://github.com/InsolenceDev/inklift" class="source"><i data-icon="code"></i>Source</a>
+  </header>
+  <main>
+    <div class="intro">
+      <div>
+        <h1>Image to text</h1>
+        <p>Read printed English from a photo, scan or screenshot.</p>
+      </div>
+      <div class="actions">
+        <button id="example" class="quiet" disabled><i data-icon="example"></i>Example</button>
+        <input type="file" accept="image/jpeg,image/png,image/webp,image/bmp" id="file" hidden>
+        <button class="primary" id="open" disabled><i data-icon="open"></i>Open image</button>
+      </div>
+    </div>
+    <p role="alert" id="error" hidden></p>
+    <div class="bench">
+      <section class="sourcePanel" aria-label="Source image">
+        <div class="bar">
+          <h2 id="name">North Pier.png</h2>
+          <div class="tools">
+            <button id="rotate" class="quiet" disabled title="Rotate clockwise" aria-label="Rotate clockwise"><i data-icon="rotate"></i></button>
+            <button id="crop" class="quiet" disabled aria-pressed="false"><i data-icon="crop"></i>Crop</button>
+          </div>
+        </div>
+        <div id="mat">
+          <div id="paper">
+            <canvas id="image" width="880" height="1030" aria-label="Image to recognize"></canvas>
+            <div id="box" hidden></div>
+          </div>
+          <span id="drop">Drop an image here</span>
+        </div>
+        <div id="selection" hidden>
+          <p id="cropHelp">Drag across the image or enter pixel values.</p>
+          <div class="coordinates">
+            <label>Left<input id="left" type="number" min="0" step="1"></label>
+            <label>Top<input id="top" type="number" min="0" step="1"></label>
+            <label>Width<input id="width" type="number" min="1" step="1"></label>
+            <label>Height<input id="height" type="number" min="1" step="1"></label>
+          </div>
+        </div>
+        <div class="foot">
+          <div class="hint"><i data-icon="image"></i><span id="dimensions"></span></div>
+          <button id="scan" disabled><i data-icon="scan"></i>Read image</button>
+          <button id="cancel" hidden>Cancel</button>
+        </div>
+      </section>
+      <section class="transcript" aria-label="Recognized text">
+        <div class="bar">
+          <h2><label for="result">Editable text</label></h2>
+          <button class="quiet" id="join" disabled><i data-icon="align"></i>Join lines</button>
+        </div>
+        <div class="text">
+          <div class="feedback" role="status"><span id="status">Preparing example…</span><progress hidden id="progress" aria-label="Recognition progress"></progress></div>
+          <textarea id="result" spellcheck="false" placeholder="Recognized text will appear here."></textarea>
+          <p id="count"></p>
+        </div>
+        <div class="foot">
+          <button id="copy" disabled><i data-icon="copy"></i>Copy</button>
+          <button class="primary" id="save" disabled><i data-icon="save"></i>Download .txt</button>
+        </div>
+      </section>
+    </div>
+    <div class="note">
+      <p><i data-icon="lock"></i>Images and text stay on this device.</p>
+      <p>Drop or paste a PNG, JPEG, WebP or BMP up to 20 MB.</p>
+      <a href="./NOTICE.txt">Licenses</a>
+    </div>
+  </main>
+</body>
+</html>
