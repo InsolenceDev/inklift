@@ -4,7 +4,7 @@
 
 Pull printed English out of a screenshot or photo. Crop to the part you need, correct any mistakes beside the original and download a UTF-8 text file. Everything runs in your browser.
 
-![Inklift reading the illustrated North Pier sailing flyer beside its editable transcript](docs/preview.png)
+[![Inklift reading the illustrated North Pier sailing flyer beside its editable transcript](docs/preview.png)](https://insolencedev.github.io/inklift/)
 
 ## Try the sample
 
